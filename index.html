@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Allen &amp; Natasha 婚禮電子喜帖 · 2027.01.17 台北萬豪酒店</title>
-  <meta name="revision" content="v3.5-monogram" />
+  <meta name="revision" content="v3.6-bgm" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="description" content="陳昱名 & 沈郁瑄 婚禮電子喜帖｜2027年1月17日 星期日 午宴｜台北萬豪酒店 5樓 宜華廳" />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" type="image/png" href="assets/logo-an.png" />
@@ -487,11 +488,31 @@
       flex-direction: column;
       align-items: center;
       gap: 7px;
-      margin-top: 16px;
-      color: rgba(255, 255, 255, 0.88);
+      margin-top: 14px;
+      padding: 6px 14px 2px;
+      color: rgba(255, 255, 255, 0.9);
       text-decoration: none;
       font-size: 12px;
       letter-spacing: 0.22em;
+      cursor: pointer;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .scroll-cue:hover {
+      color: #FFFFFF;
+      transform: translateY(1px);
+    }
+
+    .scroll-cue-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .scroll-cue-note {
+      opacity: 0.85;
+      flex-shrink: 0;
+      transform: translateY(-0.5px);
     }
 
     .scroll-line {
@@ -688,14 +709,14 @@
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
     @media (prefers-reduced-motion: reduce) {
-      .hero-img, .scroll-line { animation: none; }
+      .hero-img, .scroll-line, .bgm-wave span, .bgm-pill.is-loading .bgm-note-icon { animation: none; }
       .reveal { opacity: 1; transform: none; transition: none; }
     }
 
     /* Toast */
     .toast {
       position: fixed;
-      bottom: 24px;
+      bottom: 72px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
       background: var(--ink);
@@ -709,9 +730,137 @@
       transition: opacity 0.3s ease, transform 0.3s ease;
       z-index: 80;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Floating Background Music Control Pill */
+    .bgm-pill {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 55;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 15px 0 12px;
+      border-radius: 9999px;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(191, 166, 130, 0.56);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(31, 36, 41, 0.14);
+      transition: transform 0.22s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    @media (max-width: 639px) {
+      .bgm-pill {
+        right: 14px;
+        bottom: 14px;
+        height: 38px;
+        padding: 0 13px 0 11px;
+      }
+    }
+
+    .bgm-pill:hover {
+      background: rgba(255, 253, 250, 0.98);
+      border-color: var(--baby-blue);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 28px rgba(31, 36, 41, 0.18);
+    }
+
+    .bgm-pill.is-playing {
+      border-color: rgba(108, 145, 174, 0.65);
+      box-shadow: 0 8px 24px rgba(108, 145, 174, 0.22);
+    }
+
+    .bgm-pill.is-nudge {
+      animation: bgmNudge 1.4s ease-in-out 2;
+    }
+
+    @keyframes bgmNudge {
+      0%, 100% { box-shadow: 0 8px 24px rgba(31, 36, 41, 0.14); }
+      50% { box-shadow: 0 0 0 6px rgba(108, 145, 174, 0.28), 0 8px 24px rgba(31, 36, 41, 0.18); }
+    }
+
+    .bgm-icon-wrap {
+      position: relative;
+      width: 16px;
+      height: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .bgm-note-icon {
+      display: block;
+      color: var(--ink-soft);
+      transition: opacity 0.2s ease, color 0.2s ease;
+    }
+
+    .bgm-pill.is-loading .bgm-note-icon {
+      color: var(--baby-blue);
+      animation: bgmPulse 1s ease-in-out infinite;
+    }
+
+    @keyframes bgmPulse {
+      0%, 100% { opacity: 0.45; transform: scale(0.94); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+
+    .bgm-wave {
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 2.5px;
+      height: 13px;
+      width: 14px;
+    }
+
+    .bgm-wave span {
+      display: block;
+      width: 2.2px;
+      border-radius: 99px;
+      background: var(--baby-blue);
+      animation: bgmBar 1.15s ease-in-out infinite;
+    }
+
+    .bgm-wave span:nth-child(1) { height: 5px; animation-delay: 0s; }
+    .bgm-wave span:nth-child(2) { height: 11px; animation-delay: 0.22s; }
+    .bgm-wave span:nth-child(3) { height: 7px; animation-delay: 0.44s; }
+
+    @keyframes bgmBar {
+      0%, 100% { transform: scaleY(0.45); opacity: 0.72; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+
+    .bgm-pill.is-playing .bgm-note-icon { display: none; }
+    .bgm-pill.is-playing .bgm-wave { display: inline-flex; }
+
+    /* Off-screen 200x200 YouTube IFrame host (meets YT minimum embed size without display:none) */
+    .yt-bgm-host {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      width: 200px;
+      height: 200px;
+      opacity: 0.001;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
 
     .swatch {
       width: 28px;
@@ -806,8 +955,15 @@
       <p class="text-xs sm:text-sm tracking-ceremony uppercase opacity-95 m-0" data-i18n="hero_date_venue">
         2027 · 01 · 17 （日） 午宴 &nbsp;|&nbsp; 台北萬豪酒店 5F 宜華廳
       </p>
-      <a href="#invitation" class="scroll-cue" aria-label="Scroll to invitation">
-        <span data-i18n="hero_scroll">輕滑開啟喜帖</span>
+      <a href="#invitation" id="heroScrollCue" class="scroll-cue" aria-label="開啟喜帖並播放背景音樂">
+        <span class="scroll-cue-row">
+          <svg class="scroll-cue-note" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+          </svg>
+          <span data-i18n="hero_scroll">輕滑開啟喜帖</span>
+        </span>
         <span class="scroll-line"></span>
       </a>
     </div>
@@ -1240,6 +1396,26 @@
   <!-- TOAST -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <!-- FLOATING BACKGROUND MUSIC CONTROL -->
+  <button id="bgmToggle" class="bgm-pill" type="button" onclick="toggleBgm()" aria-pressed="false" aria-label="播放背景音樂：Better Together" title="Better Together (Acoustic Guitar) · 點擊播放">
+    <span class="bgm-icon-wrap" aria-hidden="true">
+      <svg class="bgm-note-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13"/>
+        <circle cx="6" cy="18" r="3"/>
+        <circle cx="18" cy="16" r="3"/>
+      </svg>
+      <span class="bgm-wave">
+        <span></span><span></span><span></span>
+      </span>
+    </span>
+    <span id="bgmLabel">音樂</span>
+  </button>
+
+  <!-- YOUTUBE IFRAME BACKGROUND AUDIO HOST -->
+  <div class="yt-bgm-host" aria-hidden="true">
+    <div id="ytBgmPlayer"></div>
+  </div>
+
   <script>
     const IMAGES = {
       H_BEACH: "assets/hero-beach.jpg",
@@ -1337,7 +1513,14 @@
         btn_top: "回到頂部 ↑",
         btn_save_date: "收藏婚禮日期 (.ics)",
         toast_addr: "已複製地址：台北市中山區樂群二路 199 號",
-        toast_ics: "已下載婚禮行事曆檔案 (.ics)"
+        toast_ics: "已下載婚禮行事曆檔案 (.ics)",
+        bgm_play: "音樂",
+        bgm_loading: "開啟中…",
+        bgm_playing: "播放中",
+        bgm_title_play: "Better Together (Acoustic Guitar) · 點擊播放背景音樂",
+        bgm_title_pause: "Better Together (Acoustic Guitar) · 點擊暫停背景音樂",
+        bgm_tap_hint: "請輕點右下角「音樂」開啟背景音樂",
+        bgm_unavailable: "背景音樂載入受限，請確認網路連線"
       },
       en: {
         nav_invitation: "Invitation",
@@ -1417,7 +1600,14 @@
         btn_top: "Back to Top ↑",
         btn_save_date: "Save the Date (.ics)",
         toast_addr: "Address copied: No. 199, Lequn 2nd Rd., Taipei",
-        toast_ics: "Calendar invite (.ics) downloaded"
+        toast_ics: "Calendar invite (.ics) downloaded",
+        bgm_play: "Music",
+        bgm_loading: "Loading…",
+        bgm_playing: "Playing",
+        bgm_title_play: "Better Together (Acoustic Guitar) · Tap to play music",
+        bgm_title_pause: "Better Together (Acoustic Guitar) · Tap to pause music",
+        bgm_tap_hint: "Tap \"Music\" at bottom-right to start background music",
+        bgm_unavailable: "Background music could not load. Please check your connection."
       }
     };
 
@@ -1445,6 +1635,7 @@
       document.getElementById("svgTurnTag").textContent = I18N[lang].svg_turn;
 
       updateGoogleCalendarLink();
+      updateBgmUI();
     }
 
     function updateCountdown() {
@@ -1560,9 +1751,373 @@
 
     document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
+    // =========================================================================
+    // Background Music (YouTube IFrame API · Better Together Acoustic Tribute)
+    // =========================================================================
+    const BGM_VIDEO_ID = "YHbEk-bWEIE";
+    const BGM_TARGET_VOL = 62;
+    const BGM_OPEN_FADE_MS = 2800;
+    const BGM_RESUME_FADE_MS = 1400;
+    const BGM_PAUSE_FADE_MS = 550;
+
+    let ytApiRequested = false;
+    let ytApiFailed = false;
+    let ytPlayer = null;
+    let ytReady = false;
+    let ytErrored = false;
+
+    let bgmUiState = "paused"; // "paused" | "loading" | "playing"
+    let bgmDesiredState = "paused"; // "paused" | "playing"
+    let pendingFadeInPlay = false;
+    let awaitingFadeIn = false;
+    let fadeDurationMs = BGM_OPEN_FADE_MS;
+    let fadeTimer = null;
+    let safetyTimer = null;
+
+    function cancelFade() {
+      if (fadeTimer) {
+        clearInterval(fadeTimer);
+        fadeTimer = null;
+      }
+    }
+
+    function clearSafetyTimer() {
+      if (safetyTimer) {
+        clearTimeout(safetyTimer);
+        safetyTimer = null;
+      }
+    }
+
+    function updateBgmUI() {
+      const btn = document.getElementById("bgmToggle");
+      const lbl = document.getElementById("bgmLabel");
+      if (!btn || !lbl) return;
+      const dict = I18N[currentLang] || I18N.zh;
+      btn.classList.toggle("is-playing", bgmUiState === "playing");
+      btn.classList.toggle("is-loading", bgmUiState === "loading");
+      btn.setAttribute("aria-pressed", bgmUiState === "playing" ? "true" : "false");
+      if (bgmUiState === "playing") {
+        lbl.textContent = dict.bgm_playing;
+        btn.title = dict.bgm_title_pause;
+        btn.setAttribute("aria-label", dict.bgm_title_pause);
+      } else if (bgmUiState === "loading") {
+        lbl.textContent = dict.bgm_loading;
+        btn.title = dict.bgm_title_pause;
+        btn.setAttribute("aria-label", dict.bgm_loading);
+      } else {
+        lbl.textContent = dict.bgm_play;
+        btn.title = dict.bgm_title_play;
+        btn.setAttribute("aria-label", dict.bgm_title_play);
+      }
+    }
+
+    function setBgmUi(state) {
+      bgmUiState = state;
+      updateBgmUI();
+    }
+
+    function nudgeBgmPill() {
+      const btn = document.getElementById("bgmToggle");
+      if (!btn) return;
+      btn.classList.remove("is-nudge");
+      void btn.offsetWidth;
+      btn.classList.add("is-nudge");
+    }
+
+    function rampVolume(fromVol, toVol, durationMs, onDone) {
+      cancelFade();
+      if (!ytPlayer || typeof ytPlayer.setVolume !== "function") {
+        if (onDone) onDone();
+        return;
+      }
+      const start = performance.now();
+      try { ytPlayer.setVolume(Math.round(fromVol)); } catch (_) {}
+      if (durationMs <= 0) {
+        try { ytPlayer.setVolume(Math.round(toVol)); } catch (_) {}
+        if (onDone) onDone();
+        return;
+      }
+      fadeTimer = setInterval(() => {
+        const elapsed = performance.now() - start;
+        const t = Math.min(1, elapsed / durationMs);
+        // Perceptual fade-in curve (delicate whisper swell) and gentle fade-out
+        const eased = toVol >= fromVol ? Math.pow(t, 1.8) : 1 - Math.pow(1 - t, 1.5);
+        const vol = Math.round(fromVol + (toVol - fromVol) * eased);
+        try { ytPlayer.setVolume(vol); } catch (_) {}
+        if (t >= 1) {
+          cancelFade();
+          if (onDone) onDone();
+        }
+      }, 45);
+    }
+
+    function initYtPlayer() {
+      if (ytPlayer || !window.YT || !window.YT.Player) return;
+      const playerVars = {
+        autoplay: 0,
+        controls: 0,
+        disablekb: 1,
+        fs: 0,
+        iv_load_policy: 3,
+        loop: 1,
+        playlist: BGM_VIDEO_ID,
+        playsinline: 1,
+        rel: 0
+      };
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        playerVars.origin = window.location.origin;
+      }
+
+      ytPlayer = new window.YT.Player("ytBgmPlayer", {
+        width: "200",
+        height: "200",
+        videoId: BGM_VIDEO_ID,
+        playerVars,
+        events: {
+          onReady: (e) => {
+            try {
+              const iframe = e.target.getIframe();
+              if (iframe) {
+                iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+                iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+              }
+              e.target.setVolume(0);
+            } catch (_) {}
+            ytReady = true;
+            ytErrored = false;
+            if (pendingFadeInPlay && bgmDesiredState === "playing") {
+              pendingFadeInPlay = false;
+              startYtPlayback(fadeDurationMs, true);
+            }
+          },
+          onStateChange: (e) => {
+            const YTState = window.YT && window.YT.PlayerState ? window.YT.PlayerState : { ENDED: 0, PLAYING: 1, PAUSED: 2, BUFFERING: 3 };
+            if (e.data === YTState.PLAYING) {
+              clearSafetyTimer();
+              if (bgmDesiredState !== "playing") {
+                try { ytPlayer.pauseVideo(); } catch (_) {}
+                return;
+              }
+              setBgmUi("playing");
+              if (awaitingFadeIn) {
+                awaitingFadeIn = false;
+                rampVolume(0, BGM_TARGET_VOL, fadeDurationMs);
+              }
+            } else if (e.data === YTState.BUFFERING) {
+              if (bgmDesiredState === "playing") {
+                setBgmUi("loading");
+              }
+            } else if (e.data === YTState.PAUSED) {
+              if (!awaitingFadeIn) {
+                cancelFade();
+                bgmDesiredState = "paused";
+                setBgmUi("paused");
+              }
+            } else if (e.data === YTState.ENDED) {
+              if (bgmDesiredState === "playing") {
+                try {
+                  ytPlayer.seekTo(0, true);
+                  ytPlayer.playVideo();
+                } catch (_) {}
+              }
+            }
+          },
+          onError: () => {
+            ytErrored = true;
+            clearSafetyTimer();
+            cancelFade();
+            const wasTrying = bgmDesiredState === "playing";
+            bgmDesiredState = "paused";
+            pendingFadeInPlay = false;
+            awaitingFadeIn = false;
+            setBgmUi("paused");
+            if (wasTrying) {
+              showToast(I18N[currentLang].bgm_unavailable);
+            }
+          }
+        }
+      });
+    }
+
+    function ensureYtApiLoaded() {
+      if (window.YT && window.YT.Player) {
+        initYtPlayer();
+        return;
+      }
+      if (ytApiRequested) return;
+      ytApiRequested = true;
+      ytApiFailed = false;
+      const prevCallback = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => {
+        if (typeof prevCallback === "function") prevCallback();
+        initYtPlayer();
+      };
+      const tag = document.createElement("script");
+      tag.src = "https://www.youtube.com/iframe_api";
+      tag.async = true;
+      tag.onerror = () => {
+        ytApiRequested = false;
+        ytApiFailed = true;
+        clearSafetyTimer();
+        if (bgmDesiredState === "playing") {
+          bgmDesiredState = "paused";
+          pendingFadeInPlay = false;
+          awaitingFadeIn = false;
+          setBgmUi("paused");
+          showToast(I18N[currentLang].bgm_unavailable);
+        }
+      };
+      document.head.appendChild(tag);
+    }
+
+    function startYtPlayback(durationMs, fromDeferredReady, recoverFromError) {
+      cancelFade();
+      clearSafetyTimer();
+      awaitingFadeIn = true;
+      fadeDurationMs = durationMs;
+      setBgmUi("loading");
+
+      try {
+        ytPlayer.unMute();
+        ytPlayer.setVolume(0);
+        if (recoverFromError && typeof ytPlayer.loadVideoById === "function") {
+          ytPlayer.loadVideoById(BGM_VIDEO_ID);
+        } else {
+          ytPlayer.playVideo();
+        }
+      } catch (_) {}
+
+      let curState = -1;
+      try {
+        if (typeof ytPlayer.getPlayerState === "function") {
+          curState = ytPlayer.getPlayerState();
+        }
+      } catch (_) {}
+
+      if (curState === 1) {
+        awaitingFadeIn = false;
+        setBgmUi("playing");
+        let curVol = 0;
+        try { curVol = ytPlayer.getVolume(); } catch (_) {}
+        rampVolume(curVol, BGM_TARGET_VOL, durationMs);
+        return;
+      }
+
+      safetyTimer = setTimeout(() => {
+        if (bgmDesiredState !== "playing") return;
+        let stateNow = -1;
+        try {
+          if (ytPlayer && typeof ytPlayer.getPlayerState === "function") {
+            stateNow = ytPlayer.getPlayerState();
+          }
+        } catch (_) {}
+        if (stateNow !== 1 && stateNow !== 3) {
+          bgmDesiredState = "paused";
+          awaitingFadeIn = false;
+          pendingFadeInPlay = false;
+          setBgmUi("paused");
+          nudgeBgmPill();
+          if (fromDeferredReady) {
+            showToast(I18N[currentLang].bgm_tap_hint);
+          }
+        }
+      }, 3200);
+    }
+
+    function playBgmWithFadeIn(durationMs = BGM_OPEN_FADE_MS) {
+      const wasErrored = ytErrored;
+      if (ytErrored || ytApiFailed) {
+        ytErrored = false;
+        ytApiFailed = false;
+        ensureYtApiLoaded();
+      }
+      bgmDesiredState = "playing";
+      fadeDurationMs = durationMs;
+
+      if (ytReady && ytPlayer) {
+        startYtPlayback(durationMs, false, wasErrored);
+      } else {
+        pendingFadeInPlay = true;
+        awaitingFadeIn = true;
+        setBgmUi("loading");
+        ensureYtApiLoaded();
+        clearSafetyTimer();
+        safetyTimer = setTimeout(() => {
+          if (!ytReady && bgmDesiredState === "playing") {
+            bgmDesiredState = "paused";
+            pendingFadeInPlay = false;
+            awaitingFadeIn = false;
+            setBgmUi("paused");
+            nudgeBgmPill();
+            showToast(I18N[currentLang].bgm_tap_hint);
+          }
+        }, 5500);
+      }
+    }
+
+    function pauseBgmWithFadeOut(durationMs = BGM_PAUSE_FADE_MS) {
+      clearSafetyTimer();
+      cancelFade();
+      pendingFadeInPlay = false;
+      awaitingFadeIn = false;
+      bgmDesiredState = "paused";
+      setBgmUi("paused");
+
+      if (!ytReady || !ytPlayer) return;
+      let curVol = BGM_TARGET_VOL;
+      try {
+        if (typeof ytPlayer.getVolume === "function") {
+          curVol = ytPlayer.getVolume();
+        }
+      } catch (_) {}
+
+      if (durationMs <= 0 || curVol <= 1) {
+        try { ytPlayer.pauseVideo(); } catch (_) {}
+        return;
+      }
+
+      rampVolume(curVol, 0, durationMs, () => {
+        if (bgmDesiredState === "paused" && ytPlayer && typeof ytPlayer.pauseVideo === "function") {
+          try { ytPlayer.pauseVideo(); } catch (_) {}
+        }
+      });
+    }
+
+    function toggleBgm() {
+      if (bgmDesiredState === "playing") {
+        pauseBgmWithFadeOut(BGM_PAUSE_FADE_MS);
+      } else {
+        playBgmWithFadeIn(BGM_RESUME_FADE_MS);
+      }
+    }
+
+    // Trigger fade-in playback when clicking 「輕滑開啟喜帖」
+    const heroScrollCue = document.getElementById("heroScrollCue");
+    if (heroScrollCue) {
+      heroScrollCue.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (bgmDesiredState !== "playing") {
+          playBgmWithFadeIn(BGM_OPEN_FADE_MS);
+        }
+        const target = document.getElementById("invitation");
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth" });
+        }
+      });
+    }
+
+    // Gracefully pause when guest switches apps/tabs or locks phone
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && bgmDesiredState === "playing") {
+        pauseBgmWithFadeOut(0);
+      }
+    });
+
     // Init
     updateCountdown();
     updateGoogleCalendarLink();
+    updateBgmUI();
+    ensureYtApiLoaded();
     setInterval(updateCountdown, 1000);
   </script>
 </body>
