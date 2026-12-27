@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Allen &amp; Natasha 婚禮電子喜帖 · 2027.01.17 台北萬豪酒店</title>
-  <meta name="revision" content="v3.6-bgm" />
+  <meta name="revision" content="v3.6.1-bgm" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="description" content="陳昱名 & 沈郁瑄 婚禮電子喜帖｜2027年1月17日 星期日 午宴｜台北萬豪酒店 5樓 宜華廳" />
   <meta name="robots" content="noindex, nofollow" />
@@ -1914,11 +1914,31 @@
                 setBgmUi("paused");
               }
             } else if (e.data === YTState.ENDED) {
+              cancelFade();
               if (bgmDesiredState === "playing") {
                 try {
                   ytPlayer.seekTo(0, true);
                   ytPlayer.playVideo();
                 } catch (_) {}
+                // If mobile/iOS blocks programmatic auto-loop after ENDED, sync UI back to paused
+                clearSafetyTimer();
+                safetyTimer = setTimeout(() => {
+                  if (bgmDesiredState !== "playing") return;
+                  let st = -1;
+                  try {
+                    if (ytPlayer && typeof ytPlayer.getPlayerState === "function") {
+                      st = ytPlayer.getPlayerState();
+                    }
+                  } catch (_) {}
+                  if (st !== 1 && st !== 3) {
+                    bgmDesiredState = "paused";
+                    awaitingFadeIn = false;
+                    pendingFadeInPlay = false;
+                    setBgmUi("paused");
+                  }
+                }, 1800);
+              } else {
+                setBgmUi("paused");
               }
             }
           },
@@ -1970,6 +1990,18 @@
       document.head.appendChild(tag);
     }
 
+    function isYtAtEnd() {
+      if (!ytPlayer) return false;
+      try {
+        const st = typeof ytPlayer.getPlayerState === "function" ? ytPlayer.getPlayerState() : -1;
+        if (st === 0) return true;
+        const dur = typeof ytPlayer.getDuration === "function" ? ytPlayer.getDuration() : 0;
+        const cur = typeof ytPlayer.getCurrentTime === "function" ? ytPlayer.getCurrentTime() : 0;
+        if (dur > 0 && cur >= dur - 1.5) return true;
+      } catch (_) {}
+      return false;
+    }
+
     function startYtPlayback(durationMs, fromDeferredReady, recoverFromError) {
       cancelFade();
       clearSafetyTimer();
@@ -1977,12 +2009,16 @@
       fadeDurationMs = durationMs;
       setBgmUi("loading");
 
+      const restartFromZero = isYtAtEnd();
       try {
         ytPlayer.unMute();
         ytPlayer.setVolume(0);
         if (recoverFromError && typeof ytPlayer.loadVideoById === "function") {
           ytPlayer.loadVideoById(BGM_VIDEO_ID);
         } else {
+          if (restartFromZero && typeof ytPlayer.seekTo === "function") {
+            ytPlayer.seekTo(0, true);
+          }
           ytPlayer.playVideo();
         }
       } catch (_) {}
@@ -2084,7 +2120,14 @@
     }
 
     function toggleBgm() {
-      if (bgmDesiredState === "playing") {
+      let actualState = -1;
+      try {
+        if (ytReady && ytPlayer && typeof ytPlayer.getPlayerState === "function") {
+          actualState = ytPlayer.getPlayerState();
+        }
+      } catch (_) {}
+
+      if (bgmDesiredState === "playing" && actualState !== 0) {
         pauseBgmWithFadeOut(BGM_PAUSE_FADE_MS);
       } else {
         playBgmWithFadeIn(BGM_RESUME_FADE_MS);
@@ -2096,7 +2139,13 @@
     if (heroScrollCue) {
       heroScrollCue.addEventListener("click", (e) => {
         e.preventDefault();
-        if (bgmDesiredState !== "playing") {
+        let actualState = -1;
+        try {
+          if (ytReady && ytPlayer && typeof ytPlayer.getPlayerState === "function") {
+            actualState = ytPlayer.getPlayerState();
+          }
+        } catch (_) {}
+        if (bgmDesiredState !== "playing" || actualState === 0) {
           playBgmWithFadeIn(BGM_OPEN_FADE_MS);
         }
         const target = document.getElementById("invitation");
