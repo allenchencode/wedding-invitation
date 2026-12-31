@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Allen &amp; Natasha 婚禮電子喜帖 · 2027.01.17 台北萬豪酒店</title>
-  <meta name="revision" content="v3.7-invitation-layout" />
+  <meta name="revision" content="v3.7.1-parents-size" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="description" content="陳昱名 & 沈郁瑄 婚禮電子喜帖｜2027年1月17日 星期日 午宴｜台北萬豪酒店 5樓 宜華廳" />
   <meta name="robots" content="noindex, nofollow" />
@@ -415,21 +415,21 @@
 
     .inv-parents-label {
       font-family: var(--sans);
-      font-size: 11px;
+      font-size: 11.5px;
       letter-spacing: 0.14em;
       padding-left: 0.14em;
       text-transform: uppercase;
       color: var(--ink-muted);
-      margin: 0 0 5px;
+      margin: 0 0 6px;
       line-height: 1.4;
     }
 
     .inv-parents-names {
       font-family: var(--serif);
-      font-size: 0.94rem;
-      line-height: 1.72;
-      letter-spacing: 0.08em;
-      padding-left: 0.08em;
+      font-size: 1.15rem;
+      line-height: 1.65;
+      letter-spacing: 0.06em;
+      padding-left: 0.06em;
       color: var(--ink);
       margin: 0;
     }
@@ -442,7 +442,7 @@
     .inv-parent-sub {
       display: block;
       font-family: var(--sans);
-      font-size: 11.5px;
+      font-size: 12.5px;
       letter-spacing: 0.08em;
       color: var(--ink-muted);
       margin-top: 2px;
@@ -482,6 +482,12 @@
       font-size: 1.4rem;
       letter-spacing: 0.04em;
       padding-left: 0.04em;
+    }
+
+    html[lang="en"] .inv-parents-names {
+      font-size: 1.15rem;
+      letter-spacing: 0.03em;
+      padding-left: 0.03em;
     }
 
     html[lang="en"] .inv-and-ornament {
@@ -533,15 +539,18 @@
       .inv-parents-block {
         margin-top: 16px;
         padding-top: 14px;
-        max-width: 210px;
+        max-width: 224px;
       }
       .inv-parents-label {
-        font-size: 11.5px;
+        font-size: 12px;
         letter-spacing: 0.16em;
         padding-left: 0.16em;
       }
       .inv-parents-names {
-        font-size: 1.02rem;
+        font-size: 1.5rem;
+      }
+      html[lang="en"] .inv-parents-names {
+        font-size: 1.28rem;
       }
       .inv-and-ornament {
         height: calc(1.875rem * 1.25);
