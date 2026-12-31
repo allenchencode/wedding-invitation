@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Allen &amp; Natasha 婚禮電子喜帖 · 2027.01.17 台北萬豪酒店</title>
-  <meta name="revision" content="v3.7.1-parents-size" />
+  <meta name="revision" content="v3.7.2-parent-honorific" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="description" content="陳昱名 & 沈郁瑄 婚禮電子喜帖｜2027年1月17日 星期日 午宴｜台北萬豪酒店 5樓 宜華廳" />
   <meta name="robots" content="noindex, nofollow" />
@@ -437,6 +437,14 @@
     .inv-parent-line {
       display: block;
       white-space: nowrap;
+    }
+
+    .inv-parent-honorific {
+      font-size: 0.72em;
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+      margin-left: 0.28em;
+      font-weight: 400;
     }
 
     .inv-parent-sub {
@@ -1118,7 +1126,7 @@
               <span class="inv-name-stack" data-i18n="inv_groom_lockup"><span class="inv-name-primary">陳昱名</span><span class="inv-name-sub">ALLEN CHEN</span></span>
               <div class="inv-parents-block">
                 <p class="inv-parents-label" data-i18n="inv_groom_parents_label">男方主婚人</p>
-                <p class="inv-parents-names" data-i18n="inv_groom_parents"><span class="inv-parent-line">陳南宏 先生</span><span class="inv-parent-line">楊麗娜 女士</span></p>
+                <p class="inv-parents-names" data-i18n="inv_groom_parents"><span class="inv-parent-line">陳南宏<span class="inv-parent-honorific">先生</span></span><span class="inv-parent-line">楊麗娜<span class="inv-parent-honorific">女士</span></span></p>
               </div>
             </div>
             <span class="inv-and-ornament" aria-label="and">and</span>
@@ -1126,7 +1134,7 @@
               <span class="inv-name-stack" data-i18n="inv_bride_lockup"><span class="inv-name-primary">沈郁瑄</span><span class="inv-name-sub">NATASHA SHEN</span></span>
               <div class="inv-parents-block">
                 <p class="inv-parents-label" data-i18n="inv_bride_parents_label">女方主婚人</p>
-                <p class="inv-parents-names" data-i18n="inv_bride_parents"><span class="inv-parent-line">沈顯坤 先生</span><span class="inv-parent-line">康麗萍 女士</span></p>
+                <p class="inv-parents-names" data-i18n="inv_bride_parents"><span class="inv-parent-line">沈顯坤<span class="inv-parent-honorific">先生</span></span><span class="inv-parent-line">康麗萍<span class="inv-parent-honorific">女士</span></span></p>
               </div>
             </div>
           </div>
@@ -1571,9 +1579,9 @@
         hero_scroll: "輕滑開啟喜帖",
         inv_title: "誠 摯 邀 請",
         inv_groom_parents_label: "男方主婚人",
-        inv_groom_parents: "<span class='inv-parent-line'>陳南宏 先生</span><span class='inv-parent-line'>楊麗娜 女士</span>",
+        inv_groom_parents: "<span class='inv-parent-line'>陳南宏<span class='inv-parent-honorific'>先生</span></span><span class='inv-parent-line'>楊麗娜<span class='inv-parent-honorific'>女士</span></span>",
         inv_bride_parents_label: "女方主婚人",
-        inv_bride_parents: "<span class='inv-parent-line'>沈顯坤 先生</span><span class='inv-parent-line'>康麗萍 女士</span>",
+        inv_bride_parents: "<span class='inv-parent-line'>沈顯坤<span class='inv-parent-honorific'>先生</span></span><span class='inv-parent-line'>康麗萍<span class='inv-parent-honorific'>女士</span></span>",
         inv_cordially: "謹詹於 中華民國116年1月17日（星期日）<span class='inv-date-sep'>｜</span><span class='inv-date-lunar'>農曆丙午年臘月初十</span>",
         inv_groom_lockup: "<span class='inv-name-primary'>陳昱名</span><span class='inv-name-sub'>ALLEN CHEN</span>",
         inv_bride_lockup: "<span class='inv-name-primary'>沈郁瑄</span><span class='inv-name-sub'>NATASHA SHEN</span>",
